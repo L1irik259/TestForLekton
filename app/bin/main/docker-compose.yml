@@ -1,0 +1,16 @@
+version: '3.9'
+
+services:
+  tarantool:
+    image: tarantool/tarantool:3.2
+    container_name: my-tarantool
+    ports:
+      - "3301:3301"
+    environment:
+      TARANTOOL_USER_NAME: "admin"
+      TARANTOOL_USER_PASSWORD: "secret"
+    volumes:
+      - tarantool_data:/var/lib/tarantool
+
+volumes:
+  tarantool_data:
